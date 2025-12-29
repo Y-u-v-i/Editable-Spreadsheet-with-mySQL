@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://localhost:3000; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editable Spreadsheet</title>
+  <link rel="stylesheet" href="Design.css">
+</head>
+<body>
+  <h1>✨ Editable Spreadsheet ✨</h1>
+
+  <div class="toolbar">
+    <button id="addColBtn">➕ Add column</button>
+    <button id="addRowBtn">➕ Add row</button>
+    <button id="delColBtn">➖ Delete last column</button>
+    <button id="clearBtn">🧹 Clear data</button>
+    <button id="toggleModeBtn">🌙 Toggle Dark Mode</button>
+    <button id="saveBtn" class="primary">💾 Save to MySQL</button>
+  </div>
+  <p class="small" style="text-align:center;">Tip: Click column headers to rename; click cells to edit.</p>
+
+  <div class="sheet">
+    <table id="grid">
+      <thead class="sticky-header">
+        <tr id="headerRow">
+          <th class="actions-col">Actions</th>
+          <th><div class="header-cell" contenteditable="true">Name</div></th>
+          <th><div class="header-cell" contenteditable="true">Email</div></th>
+          <th><div class="header-cell" contenteditable="true">Phone</div></th>
+        </tr>
+      </thead>
+      <tbody id="body">
+      </tbody>
+    </table>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script src='Script.js'></script>
+</body>
+</html>

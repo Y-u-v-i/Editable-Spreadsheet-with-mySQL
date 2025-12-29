@@ -1,0 +1,128 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #fdfcfb, #e2d1c3); 
+  --text-color: #111827;
+  --header-bg: linear-gradient(135deg, #4f46e5, #3b82f6);
+  --header-text: #fff;
+  --accent: #2563eb;
+  --accent-hover: #1e40af;
+  --row-alt: #f9fafb;
+  --row-hover: #e0f2fe;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+}
+
+
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #1f2937, #111827); 
+  --text-color: #f9fafb;
+  --header-bg: linear-gradient(135deg, #374151, #1f2937);
+  --header-text: #f9fafb;
+  --accent: #10b981;       
+  --accent-hover: #059669;
+  --row-alt: #1f2937;
+  --row-hover: #374151;
+}
+
+h1 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px #93c5fd;
+}
+
+.toolbar {
+  display: flex; gap: 12px; margin-bottom: 20px; align-items: center; justify-content: center;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  background: #f3f4f6;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.sheet th, .sheet td
+ { 
+    border: 1px solid #ccc;
+     padding: 12px 24px; 
+    text-align: center;
+}
+.sheet th {
+  background: var(--header-bg);   
+  color: var(--header-text);  
+  font-weight: bold;    
+}
+
+button {
+  background: var(--row-alt);     
+  color: var(--text-color);
+}
+button:hover {
+  background: var(--row-hover);   
+}
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+.sheet tbody tr:nth-child(even) {
+  background: var(--row-alt);     
+}
+.sheet tbody tr:hover {
+  background: var(--row-hover);   
+}
+
+
+.actions-col {
+  width: 140px;
+  text-align: center;
+}
+
+.cell {
+  min-height: 32px;
+  outline: none;
+}
+.header-cell {
+  font-weight: 600;
+  color: var(--header-text);
+  padding: 0 20px;
+}
+.header-cell[contenteditable="true"] {
+  cursor: text;
+}
+
+.status {
+  margin-top: 15px;
+  font-size: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+.status.success { color: #059669; }
+.status.error { color: #dc2626; }
+
+.small { font-size: 13px; color: #374151; }
+.sticky-header {
+  position: sticky; top: 0; z-index: 1;
+}
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+#status.success {
+  color: green;
+}
+#status.error {
+  color: red;
+}
